@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agustín Barthe Placenave — BI, Data Science, AI &amp; YouTube (@agusbpl)</title>
+  <meta name="description" content="Agustín Barthe Placenave (@agusbpl). I build BI dashboards, data pipelines, and practical AI tools—and document the process on YouTube. Available for consulting and Data/AI roles." />
+  <meta name="author" content="Agustín Barthe Placenave" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <link rel="canonical" href="https://agusbpl-code.github.io/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agusbpl-code.github.io/" />
+  <meta property="og:title" content="Agustín Barthe Placenave — BI, Data Science &amp; AI (@agusbpl)" />
+  <meta property="og:description" content="BI dashboards, data cleaning pipelines, and practical AI tools. Watch my builds on YouTube or work with me." />
+  <meta property="og:image" content="https://agusbpl-code.github.io/assets/youtube_avatar.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agustín Barthe Placenave — BI, Data Science &amp; AI" />
+  <meta name="twitter:description" content="BI dashboards, data systems, and AI tools documented on YouTube (@agusbpl)." />
+  <meta name="twitter:image" content="https://agusbpl-code.github.io/assets/youtube_avatar.png" />
+
+  <!-- Inline SVG Favicon (Editorial Yellow + Deep Ink Serif) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2CC39'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23141413' font-family='Georgia,serif' font-weight='700' font-size='28'%3EAB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts: Playfair Display (Display Headlines) + IBM Plex Sans (UI & Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Agustín Barthe Placenave",
+      "alternateName": "@agusbpl",
+      "jobTitle": "Data Science, BI & AI Builder",
+      "email": "mailto:agusplacenave@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "sameAs": [
+        "https://www.youtube.com/channel/UCQrOUy5yEqkajGSGLQ3oZ1w",
+        "https://github.com/agusbpl-code",
+        "https://www.linkedin.com/in/agustin-barthe-placenave"
+      ]
+    }
+  </script>
+</head>
+<body>
+  <!-- Subtle editorial blueprint dot-grid (screen only) -->
+  <div class="blueprint-grid no-print" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-avatar-ring">
+          <picture>
+            <source srcset="./assets/avatar.webp" type="image/webp" />
+            <img src="./assets/avatar.png" alt="Agustín Barthe Placenave" width="36" height="36" />
+          </picture>
+        </span>
+        <span class="brand-text">
+          <strong>Agustín Barthe</strong>
+          <small>@agusbpl</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#builds" data-i18n="nav.builds">YouTube &amp; Proyectos</a>
+        <a href="#services" data-i18n="nav.services">Servicios</a>
+        <a href="#background" data-i18n="nav.background">Stack &amp; CV</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="printCvBtn" class="btn btn-outline btn-sm">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span data-i18n="nav.cv">CV (PDF)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- HERO -->
+    <section class="hero-card reveal">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="pill-row">
+            <span class="status-pill">
+              <span class="pulse-dot no-print" aria-hidden="true"></span>
+              <span data-i18n="hero.badge">YouTube @agusbpl · BI, Datos &amp; IA</span>
+            </span>
+            <span class="meta-pill">Buenos Aires, AR · UNLP</span>
+          </div>
+
+          <h1 class="hero-title">Agustín Barthe Placenave</h1>
+          <p class="hero-headline" data-i18n="hero.headline">
+            Construyo tableros de BI, sistemas de datos y herramientas con IA — y documento cómo funcionan en YouTube.
+          </p>
+
+          <p class="hero-bio" data-i18n="hero.bio">
+            Creador técnico, Técnico en Informática y estudiante de 3.º año de Ciencia de Datos en Organizaciones (UNLP). Ayudo a negocios y equipos a ordenar sus datos y tomar decisiones claras con tableros y automatización, mientras comparto proyectos reales en mi canal.
+          </p>
+
+          <div class="cta-row no-print">
+            <a href="https://www.youtube.com/channel/UCQrOUy5yEqkajGSGLQ3oZ1w" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+              </svg>
+              <span data-i18n="hero.ctaYoutube">Ver canal de YouTube</span>
+            </a>
+
+            <a href="#services" class="btn btn-primary">
+              <span data-i18n="hero.ctaWork">Trabajemos juntos</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="social-row no-print">
+            <a href="https://github.com/agusbpl-code" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/>
+              </svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/agustin-barthe-placenave" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg class="icon-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              LinkedIn
+            </a>
+            <a href="https://wa.me/5492241581038" target="_blank" rel="noopener noreferrer" class="social-chip">
+              WhatsApp
+            </a>
+            <a href="mailto:agusplacenave@gmail.com" class="social-chip">
+              agusplacenave@gmail.com
+            </a>
+          </div>
+
+          <!-- Print-only contact block -->
+          <div class="print-only print-contact">
+            <p>Email: agusplacenave@gmail.com · WhatsApp: +54 9 2241 581038</p>
+            <p>GitHub: github.com/agusbpl-code · LinkedIn: linkedin.com/in/agustin-barthe-placenave · YouTube: @agusbpl</p>
+          </div>
+        </div>
+
+        <aside class="hero-portrait-card">
+          <div class="portrait-frame">
+            <picture>
+              <source srcset="./assets/avatar.webp" type="image/webp" />
+              <img
+                src="./assets/avatar.png"
+                alt="Agustín Barthe Placenave"
+                width="320"
+                height="320"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+          <div class="portrait-meta">
+            <p class="portrait-role" data-i18n="hero.cardRole">Datos · BI · Agentes IA</p>
+            <div class="portrait-stats">
+              <div class="stat-box">
+                <strong id="buildCountStat">6</strong>
+                <span data-i18n="hero.statBuilds">Proyectos &amp; Videos</span>
+              </div>
+              <div class="stat-box">
+                <strong>UNLP</strong>
+                <span data-i18n="hero.statDegree">Ciencia de Datos</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 1. YOUTUBE & FEATURED BUILDS -->
+    <section id="builds" class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <span class="accent-bar" aria-hidden="true"></span>
+            <h2 data-i18n="builds.title">YouTube &amp; Proyectos Destacados</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="builds.subtitle">
+            Proyectos propios, tableros de BI y clases técnicas en @agusbpl. Hacé clic en cualquier video para reproducirlo aquí mismo.
+          </p>
+        </div>
+
+        <div id="buildFilterBar" class="filter-bar no-print" role="tablist" aria-label="Filter projects"></div>
+      </div>
+
+      <div id="buildsGrid" class="builds-grid"></div>
+    </section>
+
+    <!-- 2. SERVICES (FREELANCE CLIENTS) -->
+    <section id="services" class="section print-break-avoid">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <span class="accent-bar" aria-hidden="true"></span>
+            <h2 data-i18n="services.title">Servicios &amp; Consultoría</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="services.subtitle">
+            Soluciones concretas para negocios y equipos que necesitan visibilidad sobre sus números y menos trabajo manual.
+          </p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <!-- Flagship Offer: BI & Dashboards -->
+        <article class="service-card service-card--featured">
+          <div class="service-top">
+            <span class="tag tag--accent" data-i18n="services.flagshipBadge">★ Servicio Principal</span>
+            <span class="mono-muted">BI &amp; KPIs</span>
+          </div>
+          <h3 data-i18n="services.biTitle">BI &amp; Tableros Interactivos</h3>
+          <p data-i18n="services.biDesc">
+            Transformo planillas dispersas de Excel, Google Sheets o bases de datos en tableros claros y automatizados para seguir ventas, costos, stock y métricas clave en tiempo real.
+          </p>
+          <ul class="service-list">
+            <li data-i18n="services.biPoint1">Modelado en PostgreSQL y consultas optimizadas</li>
+            <li data-i18n="services.biPoint2">Dashboards ejecutivos en Metabase o apps en Streamlit</li>
+            <li data-i18n="services.biPoint3">Documentación clara para que tu equipo lo use sin fricción</li>
+          </ul>
+          <a
+            id="waServiceBi"
+            href="https://wa.me/5492241581038?text=Hola%20Agust%C3%ADn%2C%20me%20interesa%20consultar%20por%20un%20tablero%20de%20BI."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-block no-print"
+            data-i18n="services.biCta"
+          >
+            Consultar por BI &amp; Tableros →
+          </a>
+        </article>
+
+        <!-- Supporting Offer 2: Data Cleaning & Pipelines -->
+        <article class="service-card">
+          <div class="service-top">
+            <span class="tag">Python &amp; SQL</span>
+            <span class="mono-muted">ETL</span>
+          </div>
+          <h3 data-i18n="services.etlTitle">Limpieza de Datos &amp; Pipelines</h3>
+          <p data-i18n="services.etlDesc">
+            Ordeno, normalizo y valido datos crudos o inconsistentes antes de que arruinen tus reportes. Ideal si hoy perdés horas copiando y pegando archivos cada semana.
+          </p>
+          <ul class="service-list">
+            <li data-i18n="services.etlPoint1">Scripts reproducibles en Python para limpieza automática</li>
+            <li data-i18n="services.etlPoint2">Unificación de fuentes (CSV, Excel, Sheets, SQL)</li>
+            <li data-i18n="services.etlPoint3">Validaciones de calidad y reducción de errores manuales</li>
+          </ul>
+          <a
+            id="waServiceEtl"
+            href="https://wa.me/5492241581038?text=Hola%20Agust%C3%ADn%2C%20necesito%20ordenar%20y%20automatizar%20datos%20en%20mi%20negocio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-block no-print"
+            data-i18n="services.etlCta"
+          >
+            Consultar por Limpieza de Datos →
+          </a>
+        </article>
+
+        <!-- Supporting Offer 3: AI & Workflow Automation -->
+        <article class="service-card">
+          <div class="service-top">
+            <span class="tag">AI Agents</span>
+            <span class="mono-muted">Automation</span>
+          </div>
+          <h3 data-i18n="services.aiTitle">Automatización &amp; Herramientas con IA</h3>
+          <p data-i18n="services.aiDesc">
+            Desarrollo utilidades prácticas y flujos asistidos con LLMs para acelerar tareas repetitivas: análisis de documentos, clasificación de información y prototipos internos.
+          </p>
+          <ul class="service-list">
+            <li data-i18n="services.aiPoint1">Agentes de IA aplicados a documentos y procesos reales</li>
+            <li data-i18n="services.aiPoint2">Despliegue limpio con Docker y entorno Linux</li>
+            <li data-i18n="services.aiPoint3">Enfoque práctico: herramientas que resuelven un cuello de botella</li>
+          </ul>
+          <a
+            id="waServiceAi"
+            href="https://wa.me/5492241581038?text=Hola%20Agust%C3%ADn%2C%20me%20gustar%C3%ADa%20consultar%20por%20automatizaci%C3%B3n%20con%20IA."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-block no-print"
+            data-i18n="services.aiCta"
+          >
+            Consultar por Automatización IA →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL STACK & BACKGROUND (RECRUITERS + CREDIBILITY) -->
+    <section id="background" class="section print-break-avoid">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">
+            <span class="accent-bar" aria-hidden="true"></span>
+            <h2 data-i18n="background.title">Stack Técnico, Formación &amp; CV</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="background.subtitle">
+            Base cuantitativa universitaria, experiencia técnica en sistemas y herramientas de producción para roles de Data, BI e IA.
+          </p>
+        </div>
+
+        <button type="button" id="printCvBtnSecondary" class="btn btn-outline btn-sm no-print">
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 16v-8m0 8-3-3m3 3 3-3M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+          </svg>
+          <span data-i18n="background.downloadCv">Imprimir / Guardar CV en PDF</span>
+        </button>
+      </div>
+
+      <!-- Stack Cards -->
+      <div class="three-col-grid">
+        <article class="info-card">
+          <div class="info-card-head">
+            <span class="mono-badge mono-badge--cyan">ML</span>
+            <h3 data-i18n="stack.dataTitle">Ciencia de Datos &amp; ML</h3>
+          </div>
+          <div class="tag-cloud">
+            <span class="tag tag--cyan">Python</span>
+            <span class="tag tag--cyan">XGBoost</span>
+            <span class="tag tag--cyan" data-i18n="stack.trees">Árboles de Decisión</span>
+            <span class="tag tag--cyan">K-Means / DBSCAN</span>
+            <span class="tag tag--cyan" data-i18n="stack.stats">Estadística Inferencial</span>
+            <span class="tag tag--cyan">CRISP-DM</span>
+            <span class="tag tag--cyan">Data Cleaning &amp; ETL</span>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-head">
+            <span class="mono-badge mono-badge--indigo">BI</span>
+            <h3 data-i18n="stack.biTitle">BI, Datos &amp; Ingeniería</h3>
+          </div>
+          <div class="tag-cloud">
+            <span class="tag tag--indigo">SQL / PostgreSQL</span>
+            <span class="tag tag--indigo">Metabase</span>
+            <span class="tag tag--indigo">Streamlit</span>
+            <span class="tag tag--indigo">Docker</span>
+            <span class="tag tag--indigo">Linux</span>
+            <span class="tag tag--indigo">Git / GitHub</span>
+            <span class="tag tag--indigo">Excel &amp; Google Sheets</span>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-head">
+            <span class="mono-badge">AI</span>
+            <h3 data-i18n="stack.aiTitle">IA &amp; Prototipado</h3>
+          </div>
+          <div class="tag-cloud">
+            <span class="tag" data-i18n="stack.agents">Agentes de IA</span>
+            <span class="tag" data-i18n="stack.aiDev">Desarrollo Asistido con IA</span>
+            <span class="tag">Google AI Studio</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag" data-i18n="stack.prototyping">Prototipado Rápido</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Education & Languages -->
+      <div class="three-col-grid edu-grid">
+        <article class="info-card">
+          <div class="edu-top">
+            <span class="tag tag--cyan" data-i18n="edu.unlpStatus">En curso · 3.º año</span>
+            <span class="mono-muted">UNLP</span>
+          </div>
+          <h3 data-i18n="edu.unlpDegree">Licenciatura en Ciencia de Datos en Organizaciones</h3>
+          <p class="edu-org" data-i18n="edu.unlpOrg">Facultad de Ciencias Económicas, Universidad Nacional de La Plata</p>
+          <p class="edu-desc" data-i18n="edu.unlpDesc">
+            Estadística, minería de datos, Machine Learning, bases de datos y gestión analítica orientada a organizaciones.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="edu-top">
+            <span class="tag tag--indigo" data-i18n="edu.techStatus">Título Técnico</span>
+            <span class="mono-muted" data-i18n="edu.techMeta">Sistemas</span>
+          </div>
+          <h3 data-i18n="edu.techDegree">Técnico en Informática</h3>
+          <p class="edu-org" data-i18n="edu.techOrg">Formación técnica en sistemas, hardware y programación</p>
+          <p class="edu-desc" data-i18n="edu.techDesc">
+            Fundamentos sólidos en arquitectura de computadoras, sistemas operativos, redes, soporte técnico y lógica de programación.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <div class="edu-top">
+            <span class="tag" data-i18n="edu.langBadge">Idiomas</span>
+          </div>
+          <h3 data-i18n="edu.langTitle">Comunicación Técnica</h3>
+          <div class="lang-rows">
+            <div class="lang-row">
+              <span data-i18n="edu.esLabel">Español</span>
+              <strong class="text-cyan" data-i18n="edu.esLevel">Nativo</strong>
+            </div>
+            <div class="lang-row">
+              <span data-i18n="edu.enLabel">Inglés</span>
+              <strong class="text-indigo" data-i18n="edu.enLevel">Intermedio (Lectura técnica fluida)</strong>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. DIRECT CONTACT -->
+    <section id="contact" class="section no-print">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <span class="tag tag--accent" data-i18n="contact.badge">Contacto Directo</span>
+          <h2 data-i18n="contact.title">¿Tenés un proyecto de BI, datos o automatización en mente?</h2>
+          <p data-i18n="contact.subtitle">
+            Escribime directo por WhatsApp o email. También estoy abierto a oportunidades laborales en Data Analytics, BI e IA.
+          </p>
+        </div>
+
+        <div class="contact-actions">
+          <a href="https://wa.me/5492241581038?text=Hola%20Agust%C3%ADn%2C%20vi%20tu%20web%20y%20quer%C3%ADa%20hacerte%20una%20consulta." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <span data-i18n="contact.waBtn">Escribir por WhatsApp</span>
+            <small>+54 9 2241 581038</small>
+          </a>
+
+          <div class="email-group">
+            <a href="mailto:agusplacenave@gmail.com" class="btn btn-primary">
+              <span data-i18n="contact.emailBtn">Enviar Email</span>
+            </a>
+            <button type="button" id="copyEmailBtn" class="btn btn-outline" data-i18n="contact.copyEmail">
+              Copiar email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div>
+        <strong>Agustín Barthe Placenave</strong>
+        <p>© <span id="currentYear"></span> · @agusbpl · Buenos Aires, Argentina.</p>
+      </div>
+      <div class="footer-links no-print">
+        <a href="https://www.youtube.com/channel/UCQrOUy5yEqkajGSGLQ3oZ1w" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://github.com/agusbpl-code" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/agustin-barthe-placenave" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:agusplacenave@gmail.com">Email</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden>
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
